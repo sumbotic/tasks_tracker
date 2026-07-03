@@ -36,10 +36,10 @@ A full stack Task Tracker web application built using the MERN stack.
 ## Live Demo
 
 Frontend:
-PASTE_YOUR_FIREBASE_LINK
+https://tasks-tracker-sumit.web.app/
 
 Backend:
-PASTE_YOUR_RENDER_LINK
+https://tasks-tracker-backend.onrender.com
 
 ## Installation
 
