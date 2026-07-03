@@ -44,15 +44,19 @@ function TaskForm({fetchTasks}){
                     placeholder = "Enter Task Title"
                     value={title}
                     onChange = {(e)=>setTitle(e.target.value)}
+                    className="task-input"
                 />
                 <br/><br/>
                 <textarea
                     placeholder = "Enter Description"
                     value = {description}
                     onChange = {(e)=>setDescription(e.target.value)}
+                    className="task-textarea"
                 />
                 <br/><br/>
-                <button type = "submit">
+                <button type = "submit"
+                    className="add-btn"
+                >
                     Add Task
                 </button>
             </form>

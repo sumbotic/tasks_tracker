@@ -13,14 +13,18 @@ function TaskList({tasks, fetchTasks}){
     };
 
     const handleDelete = async(id) => {
-        try{
-            const confirmDelete = window.confirm("Are you sure?");
+
+        const confirmDelete = window.confirm(
+            "Are you sure?"
+        );
 
         if(!confirmDelete){
             return;
         }
-        await API.delete(`/tasks/${id}`);
-        fetchTasks();
+
+        try{
+            await API.delete(`/tasks/${id}`);
+            fetchTasks();
         }
         catch(error){
             console.log(error);
@@ -29,41 +33,67 @@ function TaskList({tasks, fetchTasks}){
 
     return(
         <>
-            <h2>All Tasks</h2>
+            <h2 className="tasks-heading">
+                All Tasks
+            </h2>
+
             {
-                tasks.length===0
+                tasks.length === 0
                 ?
                 <p>No Tasks Available</p>
                 :
                 tasks.map((task) => (
-                    <div key={task._id}>
+                    <div
+                        key={task._id}
+                        className="task-card"
+                    >
+
                         <h3>{task.title}</h3>
+
                         <p>{task.description}</p>
-                        <p>
-                            Status:
+
+                        <p
+                            className={
+                                task.completed
+                                ?
+                                "completed-status"
+                                :
+                                "pending-status"
+                            }
+                        >
                             {
                                 task.completed
                                 ?
-                                " Completed"
+                                "Completed"
                                 :
-                                " Pending"
+                                "Pending"
                             }
                         </p>
 
-                        <button onClick={()=>handleUpdate(task._id)}>
+                        <button
+                            className="complete-btn"
+                            onClick={() =>
+                                handleUpdate(task._id)
+                            }
+                        >
                             {
-                                task.completed?
+                                task.completed
+                                ?
                                 "Mark Pending"
                                 :
                                 "Mark Completed"
                             }
                         </button>
 
-                        <button onClick={()=>handleDelete(task._id)}>
+                        <button
+                            className="delete-btn"
+                            onClick={() =>
+                                handleDelete(task._id)
+                            }
+                        >
                             Delete
                         </button>
 
-                        <hr />
                     </div>
                 ))
             }
